@@ -134,7 +134,7 @@ exclude = [
 
 ## Step 4: Generate your first spec (5 min)
 
-Pipe a problem statement into `xchecker spec`:
+Choose one input method. For a short problem statement, pipe text into `xchecker spec`.
 
 ```bash
 echo "Build a user authentication system with OAuth2 support,
@@ -150,10 +150,12 @@ xchecker will:
 4. Write the requirements artifact atomically
 5. Generate a receipt with BLAKE3 hashes
 
-You can also create a problem statement file for more detailed input:
+For a longer problem statement, save it to a file in your repository root.
+Pass the file itself to `--repo`. A directory currently supplies only a
+placeholder. File selectors still control which files go into the context packet.
 
 ```bash
-cat > .xchecker/specs/my-auth-feature/context/problem-statement.md << 'EOF'
+cat > problem-statement.md << 'EOF'
 # User Authentication System
 
 ## Goal
@@ -166,13 +168,14 @@ Build a secure user authentication system with OAuth2 support.
 - Password reset flow
 EOF
 
-xchecker spec my-auth-feature --source fs
+# Preview the request without calling the LLM
+xchecker spec my-auth-feature --source fs --repo problem-statement.md --dry-run
 ```
 
-**Tip**: Use `--dry-run` to preview what would happen without calling the LLM:
+To generate requirements, run the same command without `--dry-run`.
 
 ```bash
-xchecker spec my-auth-feature --dry-run
+xchecker spec my-auth-feature --source fs --repo problem-statement.md
 ```
 
 ---
@@ -290,10 +293,10 @@ Your context is too large. Narrow your file selectors:
 include = ["src/auth/**/*.rs"]
 ```
 
-Or increase the limit:
+If you saved the problem statement, retry with a larger limit.
 
 ```bash
-xchecker spec my-feature --packet-max-bytes 131072
+xchecker spec my-auth-feature --packet-max-bytes 131072 < problem-statement.md
 ```
 
 ### "Phase timeout"

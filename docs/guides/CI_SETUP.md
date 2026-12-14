@@ -200,11 +200,12 @@ xchecker gate <spec-id> [OPTIONS]
 
 ### Dry-run mode
 
-Run xchecker without making LLM calls. Useful for validating config and packet
-construction:
+Use a dry run to validate configuration and packet construction without
+calling the LLM. Supply a nonempty problem statement so the job can run
+without interactive input.
 
 ```bash
-xchecker spec my-feature --dry-run
+printf '%s\n' 'Build a project status summary' | xchecker spec my-feature --dry-run
 ```
 
 ### Skip LLM tests

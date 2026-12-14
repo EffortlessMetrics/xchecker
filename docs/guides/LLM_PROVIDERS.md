@@ -745,7 +745,7 @@ phase_timeout = 900  # Longer timeout for CI reliability
 export XCHECKER_SKIP_LLM_TESTS=1
 
 # Use dry-run mode for validation
-xchecker spec my-feature --dry-run
+printf '%s\n' 'Build a project status summary' | xchecker spec my-feature --dry-run
 ```
 
 ---
@@ -790,7 +790,7 @@ cargo test
 
 ### Cost Control Best Practices
 
-1. **Use dry-run mode**: `xchecker spec my-feature --dry-run`
+1. **Use dry-run mode**: `printf '%s\n' 'Build a project status summary' | xchecker spec my-feature --dry-run`
 2. **Skip LLM tests in CI**: `XCHECKER_SKIP_LLM_TESTS=1`
 3. **Use budget limits**: `XCHECKER_OPENROUTER_BUDGET=10`
 4. **Monitor receipts**: Check token usage in `.xchecker/specs/<spec-id>/receipts/`

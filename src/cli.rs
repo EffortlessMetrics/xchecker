@@ -262,7 +262,7 @@ pub enum Commands {
     /// EXAMPLES:
     ///   echo "Build a calculator app" | xchecker spec calc-app
     ///   xchecker spec issue-42 --source gh --gh myorg/myrepo
-    ///   xchecker spec new-feature --source fs --repo ./project --dry-run
+    ///   xchecker spec new-feature --source fs --repo problem-statement.md --dry-run
     Spec {
         /// Unique identifier for the spec
         id: String,
@@ -275,8 +275,8 @@ pub enum Commands {
         #[arg(long, help = "GitHub repository (e.g., 'myorg/myrepo')")]
         gh: Option<String>,
 
-        /// Local repository path (required when --source fs)
-        #[arg(long, help = "Path to local repository directory")]
+        /// Problem statement file required for --source fs (directories return a placeholder)
+        #[arg(long)]
         repo: Option<String>,
 
         /// Run in dry-run mode (show what would be executed without making LLM calls)
