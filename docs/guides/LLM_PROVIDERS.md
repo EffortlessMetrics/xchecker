@@ -739,13 +739,16 @@ model = "sonnet"
 phase_timeout = 900  # Longer timeout for CI reliability
 ```
 
-**Environment variables for CI**:
+Even with `--dry-run`, `xchecker spec` replaces the saved problem statement
+for the chosen ID. Use a disposable ID in a fresh `XCHECKER_HOME`.
 ```bash
 # Skip real LLM tests in CI
 export XCHECKER_SKIP_LLM_TESTS=1
 
-# Use dry-run mode for validation
-xchecker spec my-feature --dry-run
+# Validate with a temporary spec
+preview_home=$(mktemp -d) &&
+  printf '%s\n' 'Build a project status summary' |
+  XCHECKER_HOME="$preview_home" xchecker spec disposable-preview --dry-run
 ```
 
 ---
@@ -790,7 +793,7 @@ cargo test
 
 ### Cost Control Best Practices
 
-1. **Use dry-run mode**: `xchecker spec my-feature --dry-run`
+1. Use [dry-run mode](CI_SETUP.md#dry-run-mode) with a disposable spec ID.
 2. **Skip LLM tests in CI**: `XCHECKER_SKIP_LLM_TESTS=1`
 3. **Use budget limits**: `XCHECKER_OPENROUTER_BUDGET=10`
 4. **Monitor receipts**: Check token usage in `.xchecker/specs/<spec-id>/receipts/`

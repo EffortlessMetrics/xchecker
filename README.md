@@ -120,15 +120,15 @@ cd xchecker && cargo install --path .
 
 | I want to...                        | Go to                                                       |
 |-------------------------------------|-------------------------------------------------------------|
-| Get running in 20 minutes           | [tutorials/QUICKSTART.md](docs/tutorials/QUICKSTART.md)     |
-| Understand the full workflow        | [tutorials/SPEC_TO_PR.md](docs/tutorials/SPEC_TO_PR.md)     |
-| Configure my LLM provider          | [guides/LLM_PROVIDERS.md](docs/guides/LLM_PROVIDERS.md)     |
-| Set up CI gates                     | [guides/CI_SETUP.md](docs/guides/CI_SETUP.md)               |
-| Look up a command or exit code      | [reference/CLI.md](docs/reference/CLI.md)                    |
-| Understand how it works             | [explanation/ARCHITECTURE.md](docs/explanation/ARCHITECTURE.md) |
-| Embed xchecker as a library        | [reference/CLI.md#embedding](docs/reference/CLI.md#embedding-as-a-library) |
-| Browse the docs map                 | [docs/INDEX.md](docs/INDEX.md)                              |
-| Contribute                          | [contributor/INDEX.md](docs/contributor/INDEX.md)           |
+| Get running in 20 minutes           | [tutorials/QUICKSTART.md](https://github.com/EffortlessMetrics/xchecker/blob/main/docs/tutorials/QUICKSTART.md)     |
+| Understand the full workflow        | [tutorials/SPEC_TO_PR.md](https://github.com/EffortlessMetrics/xchecker/blob/main/docs/tutorials/SPEC_TO_PR.md)     |
+| Configure my LLM provider          | [guides/LLM_PROVIDERS.md](https://github.com/EffortlessMetrics/xchecker/blob/main/docs/guides/LLM_PROVIDERS.md)     |
+| Set up CI gates                     | [guides/CI_SETUP.md](https://github.com/EffortlessMetrics/xchecker/blob/main/docs/guides/CI_SETUP.md)               |
+| Look up a command or exit code      | [reference/CLI.md](https://github.com/EffortlessMetrics/xchecker/blob/main/docs/reference/CLI.md)                    |
+| Understand how it works             | [explanation/ARCHITECTURE.md](https://github.com/EffortlessMetrics/xchecker/blob/main/docs/explanation/ARCHITECTURE.md) |
+| Embed xchecker as a library        | [reference/CLI.md#embedding](https://github.com/EffortlessMetrics/xchecker/blob/main/docs/reference/CLI.md#embedding-as-a-library) |
+| Browse the docs map                 | [docs/INDEX.md](https://github.com/EffortlessMetrics/xchecker/blob/main/docs/INDEX.md)                              |
+| Contribute                          | [contributor/INDEX.md](https://github.com/EffortlessMetrics/xchecker/blob/main/docs/contributor/INDEX.md)           |
 
 ## License
 

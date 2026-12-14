@@ -55,7 +55,7 @@ Implement secure user authentication with session management.
 EOF
 
 # Run through all phases
-xchecker spec user-auth --source fs
+xchecker spec user-auth --source fs --repo .xchecker/specs/user-auth/context/problem-statement.md
 xchecker resume user-auth --phase design
 xchecker resume user-auth --phase tasks
 ```
@@ -417,7 +417,7 @@ Implement secure authentication with OAuth2 support.
 EOF
 
 echo "=== Step 3: Run Phases ==="
-xchecker spec $SPEC_ID --source fs
+xchecker spec "$SPEC_ID" --source fs --repo ".xchecker/specs/$SPEC_ID/context/problem-statement.md"
 xchecker resume $SPEC_ID --phase design
 xchecker resume $SPEC_ID --phase tasks
 

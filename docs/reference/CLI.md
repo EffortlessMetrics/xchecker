@@ -6,7 +6,7 @@ Complete reference for all xchecker commands, options, exit codes, and library e
 
 | Command | Description |
 |---------|-------------|
-| `xchecker spec <id>` | Create a new spec and run the requirements phase. Reads the feature idea from stdin. |
+| `xchecker spec <id>` | Create a new spec and run the requirements phase. Reads the feature idea from stdin by default. |
 | `xchecker resume <id> --phase <phase>` | Resume execution from a specific phase (design, tasks, review, fixup). |
 | `xchecker status <id>` | Display spec status: completed phases, artifacts, and current configuration. |
 | `xchecker clean <id>` | Remove all artifacts, receipts, and context files for a spec. |
@@ -21,6 +21,22 @@ Complete reference for all xchecker commands, options, exit codes, and library e
 | `xchecker template init <id> --template <name>` | Bootstrap a new spec from a template (e.g., `nextjs`, `rust`, `python`). |
 | `xchecker template list` | List available templates. |
 | `xchecker gate <id>` | Run policy checks for CI/CD enforcement. |
+
+## Spec input
+
+`xchecker spec` reads stdin until EOF and rejects empty input, even with
+`--dry-run`. To read a saved problem statement, pass a UTF-8 file to
+`--source fs --repo <path>`. A directory currently returns a placeholder.
+Context file selection is configured separately.
+
+Even with `--dry-run`, `xchecker spec` replaces the saved problem statement
+for the chosen ID. Use a disposable ID in a fresh `XCHECKER_HOME`.
+
+```bash
+preview_home=$(mktemp -d) &&
+  XCHECKER_HOME="$preview_home" xchecker spec disposable-preview \
+    --source fs --repo problem-statement.md --dry-run
+```
 
 ## Global Options
 

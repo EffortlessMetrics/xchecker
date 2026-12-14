@@ -161,6 +161,30 @@ mod tests {
     }
 
     #[test]
+    fn test_filesystem_source_reads_the_specified_file() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("problem-statement.md");
+        let statement = "Build a project status summary.\n";
+        std::fs::write(&path, statement).unwrap();
+
+        let source = SourceResolver::resolve_filesystem(&path).unwrap();
+        assert_eq!(source.content, statement);
+        assert_eq!(source.metadata["type"], "file");
+    }
+
+    #[test]
+    fn test_directory_source_does_not_read_problem_statement() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().to_path_buf();
+        let statement = "Build a project status summary.";
+        std::fs::write(path.join("problem-statement.md"), statement).unwrap();
+
+        let source = SourceResolver::resolve_filesystem(&path).unwrap();
+        assert_eq!(source.metadata["type"], "directory");
+        assert!(!source.content.contains(statement));
+    }
+
+    #[test]
     fn test_filesystem_source_not_found() {
         // Use a path that doesn't exist on any platform (including Windows where /nonexistent
         // might resolve to a drive-relative path like D:\nonexistent)
