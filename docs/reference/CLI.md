@@ -29,8 +29,13 @@ Complete reference for all xchecker commands, options, exit codes, and library e
 `--source fs --repo <path>`. A directory currently returns a placeholder.
 Context file selection is configured separately.
 
+Even with `--dry-run`, `xchecker spec` replaces the saved problem statement
+for the chosen ID. Use a disposable ID in a fresh `XCHECKER_HOME`.
+
 ```bash
-xchecker spec my-feature --source fs --repo problem-statement.md --dry-run
+preview_home=$(mktemp -d) &&
+  XCHECKER_HOME="$preview_home" xchecker spec disposable-preview \
+    --source fs --repo problem-statement.md --dry-run
 ```
 
 ## Global Options

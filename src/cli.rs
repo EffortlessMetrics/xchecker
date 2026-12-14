@@ -262,7 +262,9 @@ pub enum Commands {
     /// EXAMPLES:
     ///   echo "Build a calculator app" | xchecker spec calc-app
     ///   xchecker spec issue-42 --source gh --gh myorg/myrepo
-    ///   xchecker spec new-feature --source fs --repo problem-statement.md --dry-run
+    ///   xchecker spec disposable-preview --source fs --repo problem-statement.md --dry-run
+    ///
+    /// Use an unused ID. Even --dry-run replaces the saved problem statement for that ID.
     Spec {
         /// Unique identifier for the spec
         id: String,

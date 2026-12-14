@@ -134,6 +134,10 @@ exclude = [
 
 ## Step 4: Generate your first spec (5 min)
 
+Choose an unused spec ID for this walkthrough. If `my-auth-feature` already
+exists, replace it throughout the tutorial. Running `xchecker spec` again
+overwrites that ID's saved problem statement, even with `--dry-run`.
+
 Choose one input method. For a short problem statement, pipe text into `xchecker spec`.
 
 ```bash
@@ -150,12 +154,12 @@ xchecker will:
 4. Write the requirements artifact atomically
 5. Generate a receipt with BLAKE3 hashes
 
-For a longer problem statement, save it to a file in your repository root.
+For a longer problem statement, save it to a temporary file.
 Pass the file itself to `--repo`. A directory currently supplies only a
 placeholder. File selectors still control which files go into the context packet.
 
 ```bash
-cat > problem-statement.md << 'EOF'
+statement=$(mktemp) && cat > "$statement" << 'EOF'
 # User Authentication System
 
 ## Goal
@@ -168,14 +172,16 @@ Build a secure user authentication system with OAuth2 support.
 - Password reset flow
 EOF
 
-# Preview the request without calling the LLM
-xchecker spec my-auth-feature --source fs --repo problem-statement.md --dry-run
+# Preview with a disposable ID in a fresh directory
+preview_home=$(mktemp -d) &&
+  XCHECKER_HOME="$preview_home" xchecker spec disposable-preview \
+    --source fs --repo "$statement" --dry-run
 ```
 
-To generate requirements, run the same command without `--dry-run`.
+In the same shell, generate requirements for your new spec.
 
 ```bash
-xchecker spec my-auth-feature --source fs --repo problem-statement.md
+xchecker spec my-auth-feature --source fs --repo "$statement"
 ```
 
 ---
@@ -293,10 +299,10 @@ Your context is too large. Narrow your file selectors:
 include = ["src/auth/**/*.rs"]
 ```
 
-If you saved the problem statement, retry with a larger limit.
+If you still have the temporary file from Step 4, retry with a larger limit.
 
 ```bash
-xchecker spec my-auth-feature --packet-max-bytes 131072 < problem-statement.md
+xchecker spec my-auth-feature --packet-max-bytes 131072 < "$statement"
 ```
 
 ### "Phase timeout"
